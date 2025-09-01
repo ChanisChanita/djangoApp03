@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Resultados - {{ pregunta.pregunta_texto }}</title>
+</head>
+<body>
+  <h1>Resultados</h1>
+  <h2>{{ pregunta.pregunta_texto }}</h2>
+
+  <ul>
+    {% for opcion in pregunta.opcion_set.all %}
+      <li>{{ opcion.opcion_texto }} — {{ opcion.votos }} voto(s)</li>
+    {% endfor %}
+  </ul>
+
+  <p><a href="{% url 'encuesta:index' %}">Volver al listado</a></p>
+</body>
+</html>
